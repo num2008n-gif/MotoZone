@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MotoZone - All-in-One Full Codebase</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        :root {
+            --surface: #111319;
+            --surface-bright: #373940;
+            --primary: #0047ab;
+            --on-surface: #e2e2e9;
+            --on-surface-variant: #90909a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface);
+            color: var(--on-surface);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(29, 31, 38, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hidden-section { display: none; }
+        .active-nav { color: var(--primary) !important; font-weight: bold; }
+    </style>
+</head>
+<body>
+<!-- Header / Top Bar -->
+<header class="fixed top-0 w-full z-50 glass-card h-14 flex items-center justify-between px-4 border-b border-white/5">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary">motorcycle</span>
+<h1 class="text-xl font-bold text-primary tracking-tight">MotoZone</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-xs font-bold border border-white/20 px-2 py-1 rounded" id="langToggle" onclick="toggleLanguage()">EN | TH</button>
+<div class="w-8 h-8 rounded-full bg-surface-bright border border-white/10 overflow-hidden">
+<img alt="Avatar" src="https://placeholder.pics/svg/300"/>
+</div>
+</div>
+</header>
+
+<main class="pt-14 pb-20 px-4 min-h-screen">
+
+<section class="py-8 animate-fade-in" id="home-section">
+<div class="text-center mb-10 pt-4">
+<div class="inline-flex items-center gap-2 bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs font-medium mb-4">
+<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+<span data-en="12 Drivers Online" data-th="คนขับออนไลน์ 12 คน">12 Drivers Online</span>
+</div>
+
+<h2 class="text-4xl font-extrabold leading-tight mb-4" data-en="Fast. Reliable. Community Driven." data-th="เร็ว. มั่นใจ. เพื่อชุมชน.">Fast. Reliable. Community Driven.</h2>
+
+<p class="text-on-surface-variant text-sm px-6" data-en="Your premium motorcycle taxi service for urban agility." data-th="บริการวินมอเตอร์ไซค์ระดับพรีเมียมเพื่อความคล่องตัวในเมือง">
+Your premium motorcycle taxi service for urban agility.
+</p>
+</div>
+
+<button class="w-full bg-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-transform mb-8" onclick="switchTab('booking')">
+<span class="material-icons">directions_run</span>
+<span data-en="Book Now" data-th="เรียกรถเลย">Book Now</span>
+</button>
+</section>
+
+<section class="hidden-section py-6" id="booking-section">
+<div class="glass-card p-4 rounded-2xl mb-6">
+<div class="flex items-center gap-3 bg-surface p-3 rounded-xl mb-4 border border-white/5">
+<span class="material-icons text-on-surface-variant">search</span>
+<input class="bg-transparent border-none outline-none w-full text-sm" data-th-placeholder="ค้นหาจุดหมาย" placeholder="Enter Destination" type="text"/>
+</div>
+</div>
+
+<button class="w-full bg-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span data-en="Confirm Booking" data-th="ยืนยันการจอง">Confirm Booking</span>
+<span class="material-icons">arrow_forward</span>
+</button>
+</section>
+
+<section class="hidden-section py-6" id="jobs-section">
+<div class="glass-card p-5 rounded-3xl border-primary/30 relative overflow-hidden">
+<h3 class="text-xl font-bold mb-4" data-en="Incoming Job" data-th="งานใหม่เข้า!">Incoming Job</h3>
+<p>Sarah Connor - ฿20</p>
+</div>
+</section>
+
+<section class="hidden-section py-6" id="admin-section">
+<h3 class="text-xl font-bold" data-en="Admin Dashboard" data-th="แผงควบคุมแอดมิน">Admin Dashboard</h3>
+</section>
+
+</main>
+
+<nav class="fixed bottom-0 w-full glass-card h-16 flex justify-around items-center border-t border-white/10 z-50">
+<button class="flex flex-col items-center gap-1 active-nav" id="nav-home" onclick="switchTab('home')">
+<span class="material-icons text-[22px]">home</span>
+<span class="text-[10px]" data-en="Home" data-th="หน้าหลัก">Home</span>
+</button>
+
+<button class="flex flex-col items-center gap-1 text-on-surface-variant" id="nav-booking" onclick="switchTab('booking')">
+<span class="material-icons text-[22px]">map</span>
+<span class="text-[10px]" data-en="Booking" data-th="จองรถ">Booking</span>
+</button>
+
+<button class="flex flex-col items-center gap-1 text-on-surface-variant" id="nav-jobs" onclick="switchTab('jobs')">
+<span class="material-icons text-[22px]">directions_run</span>
+<span class="text-[10px]" data-en="Jobs" data-th="งาน">Jobs</span>
+</button>
+
+<button class="flex flex-col items-center gap-1 text-on-surface-variant" id="nav-admin" onclick="switchTab('admin')">
+<span class="material-icons text-[22px]">admin_panel_settings</span>
+<span class="text-[10px]" data-en="Admin" data-th="แอดมิน">Admin</span>
+</button>
+</nav>
+
+<script>
+let currentLang = 'EN';
+
+function switchTab(tabId) {
+    ['home', 'booking', 'jobs', 'admin'].forEach(s => {
+        document.getElementById(s + '-section').classList.add('hidden-section');
+        document.getElementById('nav-' + s).classList.remove('active-nav');
+    });
+
+    document.getElementById(tabId + '-section').classList.remove('hidden-section');
+    document.getElementById('nav-' + tabId).classList.add('active-nav');
+
+    window.scrollTo(0, 0);
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === 'EN' ? 'TH' : 'EN';
+    document.getElementById('langToggle').innerText = currentLang === 'EN' ? 'EN | TH' : 'TH | EN';
+
+    const elements = document.querySelectorAll('[data-th]');
+    elements.forEach(el => {
+        const text = currentLang === 'TH' ? el.getAttribute('data-th') : el.getAttribute('data-en');
+
+        if (el.tagName === 'INPUT') {
+            el.placeholder = currentLang === 'TH'
+                ? el.getAttribute('data-th-placeholder')
+                : el.getAttribute('data-en-placeholder');
+        } else {
+            el.innerText = text;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
